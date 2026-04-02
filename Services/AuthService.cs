@@ -8,6 +8,7 @@ namespace BookStore.Services
 {
     public class AuthService
     {
+        public event EventHandler SuccessfulReg;
         private readonly AgePolicy _agepolicy;
         private readonly StoreService _storeService;
         public AuthService(AgePolicy agePolicy, StoreService storeService)
@@ -45,8 +46,11 @@ namespace BookStore.Services
             AddError(password != passwordRepeat, "PasswordRepeat", "Пароли не совпадают!");
 
             if (errors.Count == 0)
-               await _storeService.CreateUser(name, secondName, patronymic, date, email, phoneNumber, password);
-            return errors;
+            {
+                await _storeService.CreateUser(name, secondName, patronymic, date, email, phoneNumber, password);
+                SuccessfulReg?.Invoke(this, EventArgs.Empty);
+            }               
+            return errors;                          
         }
     }
 }

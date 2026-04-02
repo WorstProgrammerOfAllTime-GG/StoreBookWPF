@@ -7,8 +7,13 @@ namespace BookStore.Services
 {
     public class Store
     {
-        private List <User> users = new List <User> ();
-        private List<Book> books = new List <Book> ();
+        private List<User> _users = new List<User>();
+        public List <User> Users
+        {
+            get => _users;
+            set => _users = value ?? new List<User>();
+        }           
+        public List<Book> Books { get; set; } = new List <Book> ();
         private const string userPath = "user.json";
         private readonly Storage _storage;
         public Store(Storage storage)
@@ -16,18 +21,25 @@ namespace BookStore.Services
             _storage = storage;     
         }
 
-        public async Task AddUser(User user)
+        public async Task AddAndSaveUsers(User user)
         {          
-            users.Add(user);
-            await _storage.SaveAsync(users,userPath);
+            Users.Add(user);
+            await _storage.SaveAsync(Users,userPath);
+        }
+
+        public async Task LoadUsers()
+        {
+           Users = await _storage.LoadAsync<List<User>>(userPath);
         }
         public int CreateID()
         {
             int lastID;
-            if (users.Count == 0)
+            if (Users is null || Users.Count == 0)
                 lastID = 0;
-            else lastID = users.Max(u => u.ID);         
+            else lastID = Users.Max(u => u.ID);         
             return ++lastID;
         }
+
+
     }
 }

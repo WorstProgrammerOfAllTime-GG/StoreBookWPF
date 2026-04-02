@@ -11,19 +11,19 @@ namespace BookStore.Models
         public string ? Name { get; set; }
         public string ? SecondName { get; set; }
         public string ? Patronymic { get; set; }
-        DateOnly DateBirth { get; set; }
+        public DateOnly DateBirth { get; set; }
         public string ? Email { get; set; }
-        public string? Phone { get; set; }
+        public string? PhoneNumber { get; set; }
         public string ? Password { get; set; }
         public Role Role { get; set; }
-        List<Role> roles {  get; set; } = new List<Role>();
+        public List<Role> roles {  get; set; } = new List<Role>();
 
         public User(int id,string name, string secondName, string patronymic, DateOnly dateBirth,
-            string email, string phoneNumber, string password,Role role = Role.Reader)
+            string email, string phoneNumber, string password,Role role)
         {
             ID = id; Name = name; SecondName = secondName; Patronymic = patronymic; 
-            DateBirth = dateBirth; Email = email; Phone = phoneNumber; Password = password;
-            roles.Add(role);
+            DateBirth = dateBirth; Email = email; PhoneNumber = phoneNumber; Password = password; Role = role;
+            roles.Add(Role);
         }
 
     }
